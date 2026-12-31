@@ -94,7 +94,7 @@ class AutoScraper(object):
 
     @classmethod
     def _fetch_html(cls, url, request_args=None):
-        request_args = request_args or {}
+        request_args = dict(request_args) if request_args else {}
         headers = dict(cls.request_headers)
         if url:
             headers["Host"] = urlparse(url).netloc
